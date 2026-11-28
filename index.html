@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三墙之下：灰烬王座 | 策略生存原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部全局状态栏 (HUD) -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <div>
+        <div class="brand-title">三墙之下：灰烬王座</div>
+        <div class="brand-sub">BENEATH THE THREE WALLS</div>
+      </div>
+      <div class="hud-date" id="hud-date"></div>
+    </div>
+
+    <div class="hud-resources" id="hud-resources"></div>
+
+    <div class="hud-meters" id="hud-meters"></div>
+
+    <div class="hud-actions">
+      <button class="btn-sm" id="btn-help" title="查看玩法说明">📖 指南</button>
+      <button class="btn-sm" id="btn-new-game" title="重开新战役">🔄 新战役</button>
+      <button class="btn-end-turn" id="btn-end-turn">⏳ 结束回合</button>
+    </div>
+  </header>
+
+  <!-- 主工作区：左侧三墙同心城图 + 右侧五大系统指令台 -->
+  <main class="main-workspace">
+    <section class="map-column">
+      <div class="canvas-holder">
+        <canvas id="city-canvas"></canvas>
+      </div>
+      <div class="map-footer" id="map-footer"></div>
+    </section>
+
+    <section class="command-column">
+      <nav class="tab-bar">
+        <button class="tab-btn active" data-tab="district">🗺️ 地块与城防</button>
+        <button class="tab-btn" data-tab="council">
+          🃏 议事厅与人物 <span class="tab-badge hidden" id="badge-council"></span>
+        </button>
+        <button class="tab-btn" data-tab="tech">
+          🔬 科技与溯源 <span class="tab-badge hidden" id="badge-tech"></span>
+        </button>
+        <button class="tab-btn" data-tab="laws">⚖️ 法典与政体</button>
+        <button class="tab-btn" data-tab="factions">
+          🕯 派系与史卷 <span class="tab-badge hidden" id="badge-factions"></span>
+        </button>
+      </nav>
+
+      <div class="panel-body" id="panel-body"></div>
+    </section>
+  </main>
+
+  <!-- 模态弹窗（事件抉择 / 掷骰结算报告 / 结局） -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <!-- 脚本按依赖顺序加载（支持直接双击打开 index.html） -->
+  <script src="js/core.js"></script>
+  <script src="js/data/world.js"></script>
+  <script src="js/terrain.js"></script>
+  <script src="js/data/techs.js"></script>
+  <script src="js/data/laws.js"></script>
+  <script src="js/data/people.js"></script>
+  <script src="js/data/tasks.js"></script>
+  <script src="js/data/lore.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/prologue.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      G.ui.init();
+    });
+  </script>
+</body>
+</html>
