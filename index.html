@@ -30,14 +30,17 @@
 
   <!-- 主工作区：左侧三墙同心城图 + 右侧五大系统指令台 -->
   <main class="main-workspace">
-    <section class="map-column">
-      <div class="canvas-holder">
+    <section class="map-column" id="map-column">
+      <div class="canvas-holder" id="canvas-holder">
         <canvas id="city-canvas"></canvas>
+        <div class="map-overlay" id="map-overlay"></div>
+        <div class="map-hud-compass" id="map-hud-compass"></div>
+        <div class="map-tile-probe" id="map-tile-probe"></div>
       </div>
       <div class="map-footer" id="map-footer"></div>
     </section>
 
-    <section class="command-column">
+    <section class="command-column" id="command-column">
       <nav class="tab-bar">
         <button class="tab-btn active" data-tab="district">🗺️ 地块与城防</button>
         <button class="tab-btn" data-tab="council">
@@ -62,6 +65,7 @@
   </div>
 
   <!-- 脚本按依赖顺序加载（支持直接双击打开 index.html） -->
+  <script src="js/vendor/three.min.js"></script>
   <script src="js/core.js"></script>
   <script src="js/data/world.js"></script>
   <script src="js/terrain.js"></script>
@@ -73,6 +77,7 @@
   <script src="js/data/events.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/prologue.js"></script>
+  <script src="js/gfx_textures.js"></script>
   <script src="js/map.js"></script>
   <script src="js/ui.js"></script>
   <script>

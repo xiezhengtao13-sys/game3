@@ -263,37 +263,28 @@
     };
 
     document.getElementById('hud-resources').innerHTML = `
-      <div class="res-pill" title="食物/粮食：每百人口消耗 1，每兵力消耗 0.5。冬季农田减产 30%。">
-        <span>🌾 食物</span>
-        <b>${Math.round(s.res.food)}</b> ${fmtNet(y.netFood)}
+      <div class="res-pill" title="粮食：每百人口消耗 1，每兵力消耗 0.5。冬季农田减产 30%。">
+        <span>🌾</span><b>${Math.round(s.res.food)}</b>${fmtNet(y.netFood)}
       </div>
-      <div class="res-pill" title="军工与筑城物资：用于建造设施与修缮三道百米巨墙。">
-        <span>🪨 物资</span>
-        <b>${Math.round(s.res.materials)}</b> ${fmtNet(y.materials)}
+      <div class="res-pill" title="军工与筑城物资：用于建造设施与修缮三道50米巨墙。">
+        <span>🪨</span><b>${Math.round(s.res.materials)}</b>${fmtNet(y.materials)}
       </div>
-      <div class="res-pill" title="金钱（银币）：用于特殊建筑、招募士兵与政治事件。">
-        <span>🪙 金钱</span>
-        <b>${Math.round(s.res.gold)}</b> ${fmtNet(y.netGold)}
+      <div class="res-pill" title="银币（金钱）：用于特殊建筑、招募士兵与政治事件。">
+        <span>🪙</span><b>${Math.round(s.res.gold)}</b>${fmtNet(y.netGold)}
       </div>
-      <div class="res-pill" title="学识：推进科技树与城墙历史真相研究。">
-        <span>📜 学识</span>
-        <b>+${Math.round(y.research * 10) / 10}</b>
-        <small class="neu">${s.research.current ? D.techs[s.research.current].name : '未选科技'}</small>
+      <div class="res-pill" title="学识：推进科技树与城墙历史真相研究。当前：${s.research.current ? D.techs[s.research.current].name : '未选科技'}">
+        <span>📜</span><b>+${Math.round(y.research * 10) / 10}</b>
       </div>
       <div class="res-pill" title="政令：用于签署法典与改革政体。">
-        <span>⚖️ 政令</span>
-        <b>${Math.round(s.res.influence)}</b> ${fmtNet(y.influence)}
+        <span>⚖️</span><b>${Math.round(s.res.influence)}</b>${fmtNet(y.influence)}
       </div>
-      <div class="res-pill" title="总人口（百人）与劳力效率。">
-        <span>👥 人口</span>
-        <b>${pop}百</b>
-        <small class="${y.labor.staffing < 0.95 ? 'neg' : 'neu'}">劳力 ${Math.round(y.labor.eff * 100)}%</small>
+      <div class="res-pill" title="总人口（百人）与劳力效率：${Math.round(y.labor.eff * 100)}%">
+        <span>👥</span><b>${pop}百</b>
       </div>
-      <div class="res-pill" title="总兵力与王城预备兵。">
-        <span>⚔️ 兵力</span>
-        <b>${troops}</b> <small class="neu">(预备 ${s.troopsPool})</small>
+      <div class="res-pill" title="总兵力 ${troops}（预备队 ${s.troopsPool}）">
+        <span>⚔️</span><b>${troops}</b><small class="neu">/${s.troopsPool}</small>
         <button class="mini-toggle ${s.recruitOn ? 'on' : ''}" id="btn-toggle-recruit">
-          ${s.recruitOn ? '征兵:开' : '征兵:关'}
+          ${s.recruitOn ? '征:开' : '征:关'}
         </button>
       </div>
     `;
@@ -321,12 +312,12 @@
         <div class="meter-bar"><div class="meter-fill disc" style="width:${s.discontent}%"></div></div>
       </div>
       <div class="meter-item" title="合法性影响每回合获得的政令点数。">
-        <div class="meter-label"><span>👑 合法性</span><b>${Math.round(s.legitimacy)}</b></div>
+        <div class="meter-label"><span>👑 合法</span><b>${Math.round(s.legitimacy)}</b></div>
         <div class="meter-bar"><div class="meter-fill leg" style="width:${s.legitimacy}%"></div></div>
       </div>
       <div class="swarm-alert ${sw.nextTide <= 1 ? 'imminent' : ''}">
         <div class="swarm-top">
-          <span>🐛 虫潮倒计时：<b>${sw.nextTide}</b> 回合</span>
+          <span>🐛 虫潮：<b>${sw.nextTide}</b>回合</span>
           <span class="threat-tag">威胁 ${Math.round(sw.threat)}</span>
         </div>
         <div class="swarm-sub">预警：${tideTargets}</div>
@@ -343,44 +334,39 @@
     const foodUse = Math.max(6, Math.round(6 + st.res.troops * 0.4));
 
     document.getElementById('hud-date').innerHTML = `
-      <span class="cal-title">🔥 序章 · 南部特区起义</span>
-      <span class="cal-sub">进度：<b>第 ${st.stage} / 5 幕</b> · 第 ${st.turn} 回合</span>
+      <span class="cal-title">🔥 序章 · 南部起义</span>
+      <span class="cal-sub">第 <b>${st.stage}/5</b> 幕 · 第 ${st.turn} 回合</span>
     `;
 
     document.getElementById('hud-resources').innerHTML = `
       <div class="res-pill" title="食物：维持南部特区难民与起义军生存，每回合消耗 ${foodUse}。通关后继承至正篇。">
-        <span>🌾 食物</span>
-        <b>${st.res.food}</b> <small class="neg">(-${foodUse}/回合)</small>
+        <span>🌾</span><b>${st.res.food}</b><small class="neg">(-${foodUse})</small>
       </div>
       <div class="res-pill" title="军队补给：武器、火药与绳梯器械，用于支援城墙守卫军及攻克王都关隘。通关后转化为正篇筑城物资。">
-        <span>🎒 军队补给</span>
-        <b>${st.res.supplies}</b>
+        <span>🎒 补给</span><b>${st.res.supplies}</b>
       </div>
       <div class="res-pill" title="金钱（银币）：用于印刷宣言、联络各方与采购补给。通关后继承至正篇国库。">
-        <span>🪙 金钱</span>
-        <b>${st.res.gold}</b>
+        <span>🪙</span><b>${st.res.gold}</b>
       </div>
       <div class="res-pill" title="起义兵力：每 8 点兵力为所有行动额外提供 +1 颗检定骰子！">
-        <span>⚔️ 义军兵力</span>
-        <b>${st.res.troops}</b> <small class="pos">(+${Math.floor(st.res.troops / 8)}🎲)</small>
+        <span>⚔️</span><b>${st.res.troops}</b><small class="pos">(+${Math.floor(st.res.troops / 8)}🎲)</small>
       </div>
       <div class="res-pill" title="当前拥有的手牌数量（随剧情联合各方势力逐步增加）">
-        <span>🃏 手牌</span>
-        <b>${st.cards.length} 张</b>
+        <span>🃏</span><b>${st.cards.length}张</b>
       </div>
     `;
 
     document.getElementById('hud-meters').innerHTML = `
       <div class="meter-item" title="起义声势：影响正篇初始合法性与希望值">
-        <div class="meter-label"><span>🔥 起义声势</span><b>${st.momentum}%</b></div>
+        <div class="meter-label"><span>🔥 声势</span><b>${st.momentum}%</b></div>
         <div class="meter-bar"><div class="meter-fill leg" style="width:${st.momentum}%"></div></div>
       </div>
       <div class="res-pill" title="各阶层与城墙守卫军对起义的支持度（直接继承为正篇初始派系好感）">
-        <span>🧺市民 <b>${st.support.commons}</b></span> ·
-        <span>🛡守卫军 <b>${st.support.garrison}</b></span> ·
-        <span>⚙资本家 <b>${st.support.guild}</b></span> ·
-        <span>🗡军队 <b>${st.support.military}</b></span> ·
-        <span>🍷贵族 <b>${st.support.nobles}</b></span>
+        <span>🧺<b>${st.support.commons}</b></span>
+        <span>🛡<b>${st.support.garrison}</b></span>
+        <span>⚙<b>${st.support.guild}</b></span>
+        <span>🗡<b>${st.support.military}</b></span>
+        <span>🍷<b>${st.support.nobles}</b></span>
       </div>
       <button class="btn-sm warn" id="btn-skip-prologue" title="直接跳过序章新手教程，进入攻占王都后的正篇">
         ⏭ 跳过序章
@@ -400,23 +386,45 @@
     if (endBtn) endBtn.textContent = '⚔️ 掷骰执行本回合行动';
   }
 
+  const PORTRAIT_IDS = new Set([
+    'leader', 'refugees', 'rena', 'hawk', 'mira', 'borg',
+    'cassian', 'elvin', 'seraphina', 'adrian', 'oswin', 'lin',
+  ]);
+  UI.renderPortrait = function (id, fallbackEmoji) {
+    if (PORTRAIT_IDS.has(id)) {
+      return `<span class="char-portrait has-img"><img src="assets/portraits/${id}.jpg" alt="${id}" loading="lazy" onerror="this.parentElement.classList.remove('has-img');this.replaceWith(document.createTextNode('${fallbackEmoji || '👤'}'))" /></span>`;
+    }
+    return `<span class="char-portrait">${fallbackEmoji || '👤'}</span>`;
+  };
+
+  UI.mapExpanded = false;
+
   UI.renderMapFooter = function () {
     const el = document.getElementById('map-footer');
     if (!el) return;
+    const tod = G.map.timeOfDay || 'golden';
 
     const camBar = `
       <div class="cam-controls">
-        <span class="cam-label">🎥 3D 视角与网格：</span>
-        <button class="btn-xs" data-cam="iso" title="标准3D透视全景 (Home)">📐 全景斜视</button>
-        <button class="btn-xs" data-cam="top" title="高空战术网格俯视">🦅 网格俯视</button>
-        <button class="btn-xs" data-cam="low" title="低角度仰视50m巨墙">🏔️ 仰视巨墙</button>
-        <button class="btn-xs" data-cam="south" title="聚焦唯一沦陷区：南突出部·希干希纳灰港城">🔥 南部突出部</button>
-        <button class="btn-xs" data-cam="forest" title="聚焦80m参天巨树之森">🌲 巨树之森</button>
-        <button class="btn-xs" data-cam="palace" title="聚焦中央王都米特拉斯">👑 中央王都</button>
-        <button class="btn-xs ${G.map.showGrid ? 'active' : ''}" id="btn-toggle-grid" title="快捷键 G：切换墙内3D网格线显示"># 网格:${G.map.showGrid ? '开' : '关'}</button>
-        <button class="btn-xs" id="btn-toggle-drag" title="切换鼠标左键拖拽模式（右键始终可旋转，滚轮朝鼠标位置缩放）">🖱️ 左键:${G.map.dragMode === 'pan' ? '平移' : '旋转'}</button>
-        <button class="btn-xs" id="btn-toggle-scale">${G.map.showScaleOverlay ? '📏 标尺:显' : '📏 标尺:隐'}</button>
-        <button class="btn-xs" id="btn-toggle-orbit" title="切换旋转正反方向">🔄 旋转:${G.map.invertOrbit ? '反向' : '标准'}</button>
+        <div class="cam-group">
+          <button class="btn-xs" data-cam="iso" title="标准3D透视全景 (Home)">📐 全景</button>
+          <button class="btn-xs" data-cam="top" title="高空战术俯视">🦅 俯视</button>
+          <button class="btn-xs" data-cam="low" title="低角度仰视50m巨墙">🏔 仰墙</button>
+          <button class="btn-xs" data-cam="south" title="聚焦南突出部·希干希纳灰港城">🔥 灰港</button>
+          <button class="btn-xs" data-cam="forest" title="聚焦80m参天巨树之森">🌲 巨树林</button>
+          <button class="btn-xs" data-cam="palace" title="聚焦中央王都米特拉斯">👑 王都</button>
+        </div>
+        <div class="cam-group">
+          <button class="btn-xs ${tod === 'golden' ? 'active' : ''}" data-tod="golden" title="黄金暮光氛围（文明风默认）">🌅 黄金</button>
+          <button class="btn-xs ${tod === 'noon' ? 'active' : ''}" data-tod="noon" title="晴空盛昼光照">☀️ 盛昼</button>
+          <button class="btn-xs ${tod === 'dusk' ? 'active' : ''}" data-tod="dusk" title="烬夜烽火与灯火夜景">🌙 烬夜</button>
+        </div>
+        <div class="cam-group">
+          <button class="btn-xs ${G.map.showGrid ? 'active' : ''}" id="btn-toggle-grid" title="快捷键 G：切换地面网格线"># 网格</button>
+          <button class="btn-xs ${G.map.showScaleOverlay ? 'active' : ''}" id="btn-toggle-scale" title="切换三墙半径标尺">📏 标尺</button>
+          <button class="btn-xs ${G.map.dragMode === 'orbit' ? 'active' : ''}" id="btn-toggle-drag" title="切换左键平移/旋转">🖱 ${G.map.dragMode === 'pan' ? '平移' : '旋转'}</button>
+          <button class="btn-xs ${UI.mapExpanded ? 'active' : ''}" id="btn-expand-map" title="展开/收起全屏 3D 城邦视野">${UI.mapExpanded ? '◨ 显示面板' : '◧ 宽幅视野'}</button>
+        </div>
       </div>
     `;
 
@@ -424,10 +432,10 @@
       el.innerHTML = `
         ${camBar}
         <div class="map-legend">
-          <span><i class="dot fallen"></i>南突出区·希干希纳灰港（唯一沦陷区）</span>
-          <span><i class="dot ring2"></i>罗塞之墙（380km·托洛斯特瓮城）</span>
-          <span><i class="dot ring1"></i>希娜之墙（250km·内环瓮城）</span>
-          <span>💡 操作：单击选地块 · 双击聚焦 · 滚轮对准鼠标缩放 · WASD平移 / QE旋转</span>
+          <span><i class="dot fallen"></i>希干希纳灰港（沦陷）</span>
+          <span><i class="dot ring2"></i>罗塞之墙 (380km)</span>
+          <span><i class="dot ring1"></i>希娜之墙 (250km)</span>
+          <span class="hint-op">左键平移 · 右键旋转 · 滚轮缩放 · 双击聚焦</span>
         </div>
       `;
     } else {
@@ -443,24 +451,20 @@
       el.innerHTML = `
         ${camBar}
         <div class="map-quick-actions">
-          <span class="cam-label">💡 单击网格选地块 · 双击聚焦 · WASD平移 · QE旋转</span>
-          <button class="btn-sm" id="btn-auto-garrison">
-            🛡 自动调配守军 (预备兵 ${s.troopsPool})
-          </button>
-          ${
-            minWall && s.walls[minWall.id].integrity < 100
-              ? `<button class="btn-sm" id="btn-quick-repair">
-                  🔧 抢修${minWall.name} (-${E.repairCost()}🪨)
-                </button>`
-              : ''
-          }
-          ${
-            !seen.length
-              ? `<button class="btn-sm warn" id="btn-go-scout">
-                  🔭 派遣斥候探明虫潮
-                </button>`
-              : ''
-          }
+          <span class="hint-op">左键平移 · 右键360°旋转 · 滚轮缩放 · G 网格</span>
+          <div class="quick-btns">
+            <button class="btn-xs" id="btn-auto-garrison">🛡 自动驻防 (预备 ${s.troopsPool})</button>
+            ${
+              minWall && s.walls[minWall.id].integrity < 100
+                ? `<button class="btn-xs" id="btn-quick-repair">🔧 抢修${minWall.name.split('·').pop()} (-${E.repairCost()}🪨)</button>`
+                : ''
+            }
+            ${
+              !seen.length
+                ? `<button class="btn-xs warn-pill" id="btn-go-scout">🔭 斥候探潮</button>`
+                : ''
+            }
+          </div>
         </div>
       `;
 
@@ -502,36 +506,29 @@
     }
 
     el.querySelectorAll('[data-cam]').forEach((btn) => {
-      btn.onclick = () => {
-        G.map.setCameraPreset(btn.getAttribute('data-cam'));
-      };
+      btn.onclick = () => G.map.setCameraPreset(btn.getAttribute('data-cam'));
+    });
+    el.querySelectorAll('[data-tod]').forEach((btn) => {
+      btn.onclick = () => G.map.setTimeOfDay(btn.getAttribute('data-tod'));
     });
 
     const btnGrid = document.getElementById('btn-toggle-grid');
-    if (btnGrid) {
-      btnGrid.onclick = () => {
-        G.map.toggleGrid();
-      };
-    }
+    if (btnGrid) btnGrid.onclick = () => G.map.toggleGrid();
 
     const btnDrag = document.getElementById('btn-toggle-drag');
-    if (btnDrag) {
-      btnDrag.onclick = () => {
-        G.map.setDragMode(G.map.dragMode === 'pan' ? 'orbit' : 'pan');
-      };
-    }
+    if (btnDrag) btnDrag.onclick = () => G.map.setDragMode(G.map.dragMode === 'pan' ? 'orbit' : 'pan');
 
     const btnScale = document.getElementById('btn-toggle-scale');
-    if (btnScale) {
-      btnScale.onclick = () => {
-        G.map.toggleScaleOverlay();
-      };
-    }
+    if (btnScale) btnScale.onclick = () => G.map.toggleScaleOverlay();
 
-    const btnOrbit = document.getElementById('btn-toggle-orbit');
-    if (btnOrbit) {
-      btnOrbit.onclick = () => {
-        G.map.toggleInvertOrbit();
+    const btnExpand = document.getElementById('btn-expand-map');
+    if (btnExpand) {
+      btnExpand.onclick = () => {
+        UI.mapExpanded = !UI.mapExpanded;
+        const ws = document.querySelector('.main-workspace');
+        if (ws) ws.classList.toggle('map-expanded', UI.mapExpanded);
+        UI.renderMapFooter();
+        setTimeout(() => G.map.resize(), 40);
       };
     }
   };
@@ -618,7 +615,7 @@
         return `
           <div class="char-card avail ${isSel ? 'selected' : ''}" data-pro-card="${cid}" title="${c.bio}">
             <div class="char-card-head">
-              <span class="char-portrait">${c.portrait}</span>
+              ${UI.renderPortrait(cid, c.portrait)}
               <div class="char-title-box">
                 <strong>${c.name}</strong>
                 <small>${c.title} · <em style="color:#f0c674;font-style:normal">${c.factionLabel}</em></small>
@@ -1502,7 +1499,7 @@
         return `
           <div class="char-card ${avail ? 'avail' : 'unavail'} ${isSel ? 'selected' : ''}" data-char-card="${c.id}" title="${def.bio}">
             <div class="char-card-head">
-              <span class="char-portrait">${def.portrait}</span>
+              ${UI.renderPortrait(c.id, def.portrait)}
               <div class="char-title-box">
                 <strong>${c.name}</strong>
                 <small>${def.title} · ${facName}</small>
